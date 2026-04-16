@@ -1,9 +1,9 @@
-import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-test('renders learn react link', () => {
+test('renders portfolio header', () => {
   render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+  // The text "Angel Kohli" appears in both navbar and footer – use getAllByText
+  const elements = screen.getAllByText(/Angel Kohli/i);
+  expect(elements.length).toBeGreaterThan(0);
 });

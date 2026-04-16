@@ -1,46 +1,57 @@
-# Getting Started with Create React App
+### Step 1 - Created the project folder
+cd kohli_angel_coding_assignment14
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+### Step 2 - Created React app with TypeScript template
+npx create-react-app kohli_angel_final_site --template typescript
+cd kohli_angel_final_site
 
-## Available Scripts
+### Step 3 - Installed styled-components
+npm install styled-components
+npm install --save-dev @types/styled-components
 
-In the project directory, you can run:
+### Step 4 - Copied component library from Assignment 12
 
-### `npm start`
+### Step 5 - Installed Prettier
+npm install --save-dev prettier
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+### Step 6 - Configured ESLint
+ESLint comes pre-installed with Create React App.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+### Step 7 - Installed and configured Husky
+npm install --save-dev husky
+npx husky init
 
-### `npm test`
+### Step 8 - Configured GitHub Actions
+Created .github/workflows/ci.yml
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Step 9 - Installed Storybook
+npx storybook@latest init
 
-### `npm run build`
+### Step 10 - Ran Storybook to verify components
+npm run storybook
+Opens at http://localhost:6006
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Step 11 - Built portfolio using component library
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Step 12 - Created nginx.conf
 
-### `npm run eject`
+### Step 14 - Created Dockerfile
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+### Step 15 - Pushed to GitHub
+git init
+git add .
+git commit -m "Assignment 14 - Portfolio Website"
+git remote add origin https://github.com/Angelkohli/kohli_angel_coding_assignment14.git
+git push -u origin main
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+### Step 16 - Clone the repository
+git clone https://github.com/Angelkohli/kohli_angel_coding_assignment14.git
+cd kohli_angel_coding_assignment14
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+### Step 17 - Build the Docker image
+docker build -t kohli_angel_coding_assignment14 .
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
+### Step 18 - Run the container
+docker run --name kohli_angel_coding_assignment14 -p 5575:5575 kohli_angel_coding_assignment14

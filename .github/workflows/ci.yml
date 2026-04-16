@@ -1,0 +1,33 @@
+name: CI Checks
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Prettier check
+        run: npx prettier --check "src/**/*.{ts,tsx}"
+
+      - name: Run ESLint check
+        run: npx eslint "src/**/*.{ts,tsx}"
+
+      - name: Run Tests
+        run: npx react-scripts test --watchAll=false
+        env:
+          CI: true

@@ -1,0 +1,24 @@
+#!/bin/sh
+
+echo "Running Prettier check..."
+npx prettier --check "src/**/*.{ts,tsx}"
+if [ $? -ne 0 ]; then
+  echo "Prettier check failed! Run: npx prettier --write"
+  exit 1
+fi
+
+echo "Running ESLint check..."
+npx eslint "src/**/*.{ts,tsx}"
+if [ $? -ne 0 ]; then
+  echo "ESLint check failed!"
+  exit 1
+fi
+
+echo "Running Tests..."
+npx react-scripts test --watchAll=false
+if [ $? -ne 0 ]; then
+  echo "Tests failed!"
+  exit 1
+fi
+
+echo "All checks passed! Committing..."
